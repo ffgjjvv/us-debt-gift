@@ -1,0 +1,2479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>领取你的美国新年礼物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #240608;
+    --paper: #6e1013;
+    --paper-deep: #540b0e;
+    --paper-card: rgba(40, 5, 7, 0.36);
+    --ink: #fff6e3;
+    --ink-2: #ebd7ae;
+    --ink-3: #c7a976;
+    --rule: rgba(232, 207, 160, 0.22);
+    --rule-strong: rgba(232, 207, 160, 0.46);
+    --gold: #e8cfa0;
+    --gold-bright: #f6dca4;
+    --gold-deep: #b89146;
+    --gold-soft: rgba(232, 207, 160, 0.28);
+    --red: #f2cf8b;
+    --red-dark: #c9a14e;
+    --red-tint: rgba(232, 207, 160, 0.1);
+    --navy: #1d3550;
+    --navy-tint: rgba(29, 53, 80, 0.25);
+    --pine: #2a604b;
+    --pine-soft: rgba(42, 96, 75, 0.26);
+    --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: rgba(232, 207, 160, 0.32); color: #fffaf0; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(232, 207, 160, 0.32); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(232, 207, 160, 0.55); }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    background: var(--desk);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(199, 165, 91, 0.16), transparent 68%);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    border-radius: 4px;
+    transition: background-color 0.2s var(--ease-out-expo), border-color 0.2s var(--ease-out-expo), color 0.2s var(--ease-out-expo), transform 0.16s var(--ease-spring), box-shadow 0.22s var(--ease-out-expo);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  button:active { transform: scale(0.985) translateY(1px); }
+
+  .ico {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
+  }
+
+  /* ---------- main paper sheet (deep crimson brocade card) ---------- */
+  .sheet-page {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(232, 207, 160, 0.14), transparent 52%),
+      radial-gradient(circle at 85% 92%, rgba(232, 207, 160, 0.09), transparent 46%),
+      linear-gradient(180deg, #861417 0%, #6b0e11 48%, #520a0d 100%);
+    box-shadow: 0 24px 68px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 207, 160, 0.32);
+    overflow-x: clip;
+  }
+  .sheet-fold {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 560px) {
+    body { padding: 28px 16px 36px; }
+    .sheet-page { min-height: calc(100dvh - 64px); border-radius: 3px; }
+    .sheet-fold { min-height: calc(100dvh - 64px); }
+  }
+
+  /* ---------- festive SVG header & footer garland ---------- */
+  .festive-garland {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 36px;
+    overflow: hidden;
+    background: rgba(36, 5, 7, 0.32);
+    border-bottom: 1px solid rgba(232, 207, 160, 0.28);
+    pointer-events: none;
+  }
+  .festive-garland.bottom {
+    background: rgba(36, 5, 7, 0.32);
+    border-bottom: 0;
+    border-top: 1px solid rgba(232, 207, 160, 0.28);
+    transform: scaleY(-1);
+    margin-top: auto;
+  }
+  .festive-garland svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .festive-garland .bulb {
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  .festive-garland .bulb.b2 { animation-delay: 0.9s; }
+  .festive-garland .bulb.b3 { animation-delay: 1.8s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.48; }
+  }
+  .sheet-ornament {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    pointer-events: none;
+    opacity: 0.85;
+    z-index: 1;
+  }
+  .sheet-ornament.tl { top: 44px; left: 8px; }
+  .sheet-ornament.tr { top: 44px; right: 8px; transform: scaleX(-1); }
+
+  /* ---------- gentle falling SVG snowflakes ---------- */
+  #snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  #snow svg {
+    position: absolute;
+    top: -20px;
+    color: rgba(247, 242, 231, 0.34);
+    animation: snowFall linear infinite;
+  }
+  @keyframes snowFall {
+    0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.7; }
+    88% { opacity: 0.55; }
+    100% { transform: translate3d(var(--sx, 24px), 104dvh, 0) rotate(220deg); opacity: 0; }
+  }
+
+  /* ---------- home hero head (title + gift SVG illustration) ---------- */
+  .hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .hero-head h1 {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(28px, 7.6vw, 39px);
+  }
+  .hero-gift {
+    flex: 0 0 auto;
+    width: clamp(86px, 23vw, 118px);
+    height: clamp(86px, 23vw, 118px);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .hero-gift svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 14px rgba(28, 25, 23, 0.14));
+  }
+  .hero-gift .gift-body {
+    transform-origin: 60px 84px;
+    animation: giftFloat 3.6s ease-in-out infinite;
+  }
+  .hero-gift .gift-lid {
+    transform-origin: 60px 48px;
+    transition: transform 0.35s var(--ease-spring);
+  }
+  .hero-gift .sparkle {
+    transform-origin: center;
+    animation: starTwinkle 2.4s ease-in-out infinite;
+  }
+  .hero-gift .sparkle.s2 { animation-delay: 0.8s; }
+  .hero-gift .sparkle.s3 { animation-delay: 1.5s; }
+  .hero-gift:hover .gift-lid { transform: translateY(-4px) rotate(-5deg); }
+  .hero-gift:hover { transform: scale(1.04); }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-5px) rotate(1.5deg); }
+  }
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.95; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+
+  /* ---------- home festive hero divider ---------- */
+  .hero-festive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 2px 0 18px;
+    color: var(--pine);
+  }
+  .hero-festive::before,
+  .hero-festive::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(140, 109, 50, 0.42));
+  }
+  .hero-festive::after {
+    background: linear-gradient(90deg, rgba(140, 109, 50, 0.42), transparent);
+  }
+  .hero-festive svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+  /* ---------- top bar (strictly hidden on home & processing) ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    background: rgba(94, 12, 15, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(232, 207, 160, 0.42);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    animation: barSlideIn 0.45s var(--ease-out-expo) both;
+  }
+  body[data-view="home"] .topbar,
+  body[data-view="processing"] .topbar {
+    display: none;
+  }
+  @keyframes barSlideIn {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .seal {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border: 1.25px solid var(--red);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    color: var(--red);
+    background: var(--red-tint);
+  }
+  .seal svg { width: 18px; height: 18px; }
+
+  .topbar .ttl { flex: 1; min-width: 0; }
+  .topbar .ttl b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .topbar .ttl span {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+  .gift-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    border: 1px solid var(--red);
+    background: transparent;
+    color: var(--red);
+    border-radius: 3px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .gift-btn:hover { background: var(--gold); color: #4a090c; }
+  .gift-btn .ico { width: 14px; height: 14px; }
+
+  /* ---------- main container & view switch ---------- */
+  main { flex: 1 0 auto; padding: 28px 24px 32px; position: relative; z-index: 2; }
+  body[data-view="result"] main { padding-top: 14px; }
+  body[data-view="result"] .folio { margin-bottom: 10px; padding-bottom: 8px; }
+  body[data-view="result"] h1 { font-size: clamp(26px, 7vw, 34px); line-height: 1.18; margin-bottom: 0; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .view.active .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: riseIn 0.56s var(--ease-out-expo) forwards;
+  }
+  .view.active .reveal.d1 { animation-delay: 0.04s; }
+  .view.active .reveal.d2 { animation-delay: 0.10s; }
+  .view.active .reveal.d3 { animation-delay: 0.16s; }
+  .view.active .reveal.d4 { animation-delay: 0.22s; }
+  .view.active .reveal.d5 { animation-delay: 0.28s; }
+  .view.active .reveal.d6 { animation-delay: 0.34s; }
+  @keyframes riseIn {
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- archival folio header ---------- */
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgba(232, 207, 160, 0.55);
+    box-shadow: 0 3px 0 transparent, 0 4px 0 rgba(232, 207, 160, 0.16);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+  }
+  .folio-left { display: inline-flex; align-items: center; gap: 7px; }
+  .folio-left .ico { width: 14px; height: 14px; color: var(--red); }
+  .folio .no { color: var(--red); font-weight: 700; letter-spacing: 0.08em; }
+
+  /* ---------- headings & copy ---------- */
+  h1 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(32px, 8.6vw, 42px);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h1 .red, .red { color: var(--red); }
+
+  .lead {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: var(--ink-2);
+    margin: 0 0 28px;
+  }
+  .lead b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- receipt ledger (home) ---------- */
+  .ledger {
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 6px 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 2px;
+  }
+  .row + .row { border-top: 1px dashed var(--rule); }
+  .row .k {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    flex: 0 0 auto;
+  }
+  .row .k .ico { width: 14px; height: 14px; color: var(--gold); opacity: 0.85; }
+  .row .v {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
+  .blurred {
+    filter: blur(6.5px);
+    user-select: none;
+    color: var(--ink-2);
+    opacity: 0.85;
+  }
+  .status-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .pulse-svg { width: 16px; height: 16px; overflow: visible; }
+  .pulse-svg .ring {
+    transform-origin: 8px 8px;
+    animation: svgPulse 1.8s var(--ease-out-expo) infinite;
+  }
+  @keyframes svgPulse {
+    0% { transform: scale(0.75); opacity: 0.8; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+
+  /* ---------- editorial stat strip ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 24px 0 30px;
+    padding: 6px 0;
+  }
+  .stat { text-align: center; padding: 6px; }
+  .stat + .stat { border-left: 1px solid var(--rule); }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(18px, 4.8vw, 21px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .stat span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- result ticker (feature 4: santa dispatch marquee) ---------- */
+  .ticker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 5px 10px;
+    background: rgba(36, 5, 7, 0.38);
+    border: 1px solid rgba(232, 207, 160, 0.28);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .ticker .ico { width: 14px; height: 14px; color: var(--red); flex: 0 0 auto; }
+  .ticker-mask {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: 0.02em;
+    padding-left: 16px;
+    animation: tickerMove 26s linear infinite;
+  }
+  .ticker-track b { color: var(--red); font-weight: 700; }
+  .ticker-track .sep { margin: 0 18px; color: var(--gold); }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---------- medal modal (feature 6: stamp easter egg) ---------- */
+  .medal-wrap {
+    padding: 12px 0 6px;
+    text-align: center;
+  }
+  .medal-svg {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 14px;
+    display: block;
+    animation: medalPop 0.55s var(--ease-spring) both;
+  }
+  @keyframes medalPop {
+    0% { transform: scale(0.4) rotate(-25deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .stamp-hit {
+    cursor: pointer;
+    pointer-events: auto !important;
+    z-index: 5 !important;
+    transition: transform 0.2s var(--ease-spring);
+  }
+  .stamp-hit:active { transform: rotate(-14deg) scale(0.9) !important; }
+  .extra-stamp {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    pointer-events: none;
+    mix-blend-mode: normal;
+    opacity: 0.48;
+    z-index: 4;
+    animation: stampDrop 0.42s var(--ease-spring) forwards;
+  }
+  .stamp-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 16px);
+    background: linear-gradient(180deg, #f3dca5 0%, #c89d47 100%);
+    color: #4a090c;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    z-index: 95;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
+    white-space: nowrap;
+  }
+  .stamp-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ---------- primary CTA (gold champagne foil button) ---------- */
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    border: 1px solid #f6dca4;
+    border-radius: 4px;
+    padding: 15px 20px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #4a090c;
+    background: linear-gradient(180deg, #f3dca5 0%, #c89d47 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 250, 240, 0.65);
+  }
+  .cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 38%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+    transform: translateX(-160%) skewX(-18deg);
+    animation: ctaSheen 4.2s var(--ease-out-expo) 0.9s infinite;
+    pointer-events: none;
+  }
+  @keyframes ctaSheen {
+    0% { transform: translateX(-160%) skewX(-18deg); }
+    35%, 100% { transform: translateX(380%) skewX(-18deg); }
+  }
+  .cta:hover { background: linear-gradient(180deg, #f7e3b6 0%, #d4ab55 100%); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42); }
+  .cta svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s var(--ease-spring);
+  }
+  .cta:hover svg { transform: translateX(4px); }
+
+  .fineprint {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--ink-3);
+    margin: 16px 8px 0;
+  }
+
+  /* ---------- processing view (editorial unboxing ritual) ---------- */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .proc-wrap {
+    padding: 8px 0 14px;
+    text-align: center;
+  }
+  .unbox-stage {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    margin: 14px auto 8px;
+    display: grid;
+    place-items: center;
+  }
+  .unbox-glow {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(199, 165, 91, 0.32) 0%, rgba(156, 27, 30, 0.08) 52%, transparent 72%);
+    animation: glowPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.65; }
+    50% { transform: scale(1.16); opacity: 1; }
+  }
+  .unbox-svg {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    overflow: visible;
+    filter: drop-shadow(0 14px 20px rgba(28, 25, 23, 0.14));
+  }
+  .unbox-body {
+    transform-origin: 72px 104px;
+    animation: boxWiggle 0.9s ease-in-out infinite;
+  }
+  @keyframes boxWiggle {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    20% { transform: rotate(-3.5deg) translateY(-2px); }
+    40% { transform: rotate(3.5deg) translateY(-3px); }
+    60% { transform: rotate(-2deg) translateY(-1px); }
+    80% { transform: rotate(1.5deg) translateY(0); }
+  }
+  .unbox-lid {
+    transform-origin: 72px 58px;
+    transition: transform 0.5s var(--ease-spring);
+  }
+  .unbox-stage[data-step="1"] .unbox-lid { transform: translateY(-4px) rotate(-3deg); }
+  .unbox-stage[data-step="2"] .unbox-lid { transform: translateY(-10px) rotate(-7deg); }
+  .unbox-stage[data-step="3"] .unbox-lid { transform: translateY(-18px) rotate(-13deg); }
+  .unbox-stage[data-step="4"] .unbox-lid { transform: translateY(-28px) rotate(-20deg); }
+  .unbox-rays {
+    opacity: 0.15;
+    transform-origin: 72px 64px;
+    transition: opacity 0.45s ease, transform 0.45s var(--ease-out-expo);
+  }
+  .unbox-stage[data-step="2"] .unbox-rays { opacity: 0.45; transform: scale(1.06); }
+  .unbox-stage[data-step="3"] .unbox-rays { opacity: 0.78; transform: scale(1.16); }
+  .unbox-stage[data-step="4"] .unbox-rays { opacity: 1; transform: scale(1.28); }
+
+  .proc-pct {
+    font-family: var(--serif);
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    margin: 2px 0 6px;
+  }
+  .proc-pct small {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-left: 2px;
+  }
+  .proc-wrap h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 900;
+    margin: 4px 0 6px;
+    color: var(--ink);
+  }
+  .proc-wrap .proc-sub {
+    color: var(--ink-3);
+    font-size: 13.5px;
+    margin: 0 0 22px;
+    min-height: 20px;
+  }
+
+  /* 4段式票据进度条 */
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 0 0 22px;
+  }
+  .seg-bar i {
+    display: block;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+  .seg-bar i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: var(--red);
+    transition: width 0.5s var(--ease-out-expo);
+  }
+  .seg-bar i.doing::after { width: 55%; background: var(--gold); }
+  .seg-bar i.done::after { width: 100%; background: var(--red); }
+
+  /* 2x2 核验卡片矩阵（告别老土单列虚线表单） */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+  }
+  .step-card {
+    position: relative;
+    padding: 13px 12px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(232, 207, 160, 0.22);
+    background: rgba(36, 5, 7, 0.24);
+    opacity: 0.56;
+    transition: opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  }
+  .step-card.doing {
+    opacity: 1;
+    border-color: #f6dca4;
+    background: rgba(139, 21, 24, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    transform: translateY(-2px);
+  }
+  .step-card.done {
+    opacity: 1;
+    border-color: rgba(232, 207, 160, 0.45);
+    background: rgba(40, 5, 7, 0.44);
+  }
+  .step-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .step-card .s-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    background: rgba(28, 25, 23, 0.06);
+    color: var(--ink-3);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .step-card.doing .s-ico { background: rgba(232, 207, 160, 0.18); color: #f6dca4; }
+  .step-card.done .s-ico { background: #c9a14e; color: #4a090c; }
+  .step-card .s-state {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    color: transparent;
+  }
+  .step-card.doing .s-state {
+    border: 1.8px solid var(--rule);
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.72s linear infinite;
+  }
+  .step-card.done .s-state { color: var(--red); }
+  .step-card .s-state svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .step-card b { display: block; font-size: 13.5px; color: var(--ink); font-weight: 700; line-height: 1.3; }
+  .step-card span { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.45; }
+
+  /* ---------- result view (balanced fold-friendly) ---------- */
+  .result-quote {
+    margin: 20px 0 22px;
+    padding: 14px 0 14px 16px;
+    border-left: 2.5px solid var(--red);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+  }
+  .quote-mark-svg {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    width: 32px;
+    height: 32px;
+    color: rgba(232, 207, 160, 0.16);
+    pointer-events: none;
+  }
+  .xu-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border: 1.5px solid var(--gold);
+    background: #d8cfc0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
+  .quote-body { flex: 1; min-width: 0; }
+  .result-quote p {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+  .result-quote p:last-of-type { margin-bottom: 0; color: var(--red); }
+  .result-quote .quote-sign {
+    margin-top: 10px;
+    text-align: right;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  .no-break { white-space: nowrap; }
+  @media (max-width: 400px) {
+    .result-quote { gap: 12px; padding-left: 14px; }
+    .xu-avatar { width: 70px; height: 70px; }
+    .result-quote p { font-size: 15px; }
+  }
+
+  /* ---------- crimson-gold archival debt certificate ---------- */
+  .cert {
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+    border-radius: 6px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(232, 207, 160, 0.16), transparent 60%),
+      linear-gradient(160deg, #5c0c0f 0%, #44080a 58%, #360608 100%);
+    color: var(--ink);
+    padding: 18px 20px 14px;
+    border: 1.5px solid #c7a55b;
+    outline: 1px solid rgba(232, 207, 160, 0.42);
+    outline-offset: -8px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+  }
+  .cert::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cg transform='rotate(-22 110 55)' fill='%23e8cfa0' fill-opacity='0.09' font-family='Noto Serif SC, Songti SC, STSong, serif' font-weight='900'%3E%3Ctext x='18' y='44' font-size='24' letter-spacing='4'%3E%E7%BE%8E%E5%9B%BD%E5%9B%BD%E5%80%BA%3C/text%3E%3Ctext x='36' y='66' font-size='10.5' letter-spacing='3' fill-opacity='0.075' font-family='sans-serif'%3EUS TREASURY %C2%B7 DEBT%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 110px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cert > *:not(.stamp-svg):not(.extra-stamp):not(.card-corner) {
+    position: relative;
+    z-index: 1;
+  }
+  .cert-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+  }
+  .cert-head h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .cert-head small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-top: 5px;
+    letter-spacing: 0.04em;
+  }
+  .delist {
+    flex: 0 0 auto;
+    transform: rotate(6deg);
+    border: 1.5px solid #ff9c91;
+    color: #ff9c91;
+    border-radius: 2px;
+    padding: 2px 9px;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    background: rgba(255, 156, 145, 0.08);
+  }
+  .amount { position: relative; margin: 12px 0 4px; }
+  .amount span {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .amount b {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(36px, 10.5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #f6dca4;
+    margin-top: 2px;
+  }
+  .cert .status {
+    position: relative;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin: 0 0 10px;
+  }
+  .cert .row {
+    border-top: 1px dashed rgba(232, 207, 160, 0.28);
+    padding: 7px 2px;
+    position: relative;
+  }
+  .cert .row .k { color: var(--ink-3); font-size: 12.5px; }
+  .cert .row .v { color: var(--ink); font-size: 13.5px; font-weight: 600; }
+
+  .stamp-svg {
+    position: absolute;
+    right: 16px;
+    top: 72px;
+    width: 90px;
+    height: 90px;
+    pointer-events: auto;
+    mix-blend-mode: normal;
+    z-index: 5;
+    opacity: 0;
+    transform: rotate(-14deg);
+  }
+  .view.active .stamp-svg {
+    animation: stampDrop 0.6s var(--ease-spring) 0.35s forwards;
+  }
+  @keyframes stampDrop {
+    0% { opacity: 0; transform: scale(1.75) rotate(-24deg); }
+    60% { opacity: 0.92; transform: scale(0.95) rotate(-13deg); }
+    100% { opacity: 0.88; transform: scale(1) rotate(-14deg); }
+  }
+
+  /* ---------- Xu's message (rich red-gold New Year greeting card) ---------- */
+  .xu-message {
+    position: relative;
+    overflow: hidden;
+    margin-top: 26px;
+    border-radius: 6px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(232, 207, 160, 0.16), transparent 62%),
+      linear-gradient(155deg, #8b1518 0%, #6d0f12 58%, #560b0e 100%);
+    color: #fff6e3;
+    padding: 28px 24px 26px;
+    text-align: center;
+    border: 1.5px solid #c7a55b;
+    outline: 1px solid rgba(232, 207, 160, 0.42);
+    outline-offset: -8px;
+    box-shadow: 0 14px 32px rgba(86, 11, 14, 0.28);
+  }
+  .card-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    color: rgba(232, 207, 160, 0.72);
+    pointer-events: none;
+  }
+  .card-corner.tl { top: 12px; left: 12px; }
+  .card-corner.tr { top: 12px; right: 12px; transform: scaleX(-1); }
+  .card-corner.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+  .card-corner.br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+  .card-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #e8cfa0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+  .card-crest svg { width: 16px; height: 16px; }
+  .xu-message h2 {
+    position: relative;
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    color: #fff6e3;
+  }
+  .xu-rule {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px auto 16px;
+    max-width: 140px;
+  }
+  .xu-rule::before,
+  .xu-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 207, 160, 0.7));
+  }
+  .xu-rule::after {
+    background: linear-gradient(90deg, rgba(232, 207, 160, 0.7), transparent);
+  }
+  .xu-rule i {
+    width: 6px;
+    height: 6px;
+    background: #e8cfa0;
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+  }
+  .xu-message p {
+    position: relative;
+    margin: 0 auto 10px;
+    max-width: 24em;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.85;
+    color: #fdf1d6;
+  }
+  .xu-message p:last-of-type { margin-bottom: 0; color: #f6dca4; }
+  .xu-sign {
+    position: relative;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #e2c58a;
+  }
+
+  /* ---------- section headings (compact & festive) ---------- */
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--ink);
+    margin: 26px 0 4px;
+    line-height: 1.35;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(140, 109, 50, 0.38);
+  }
+  .sec-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    transform: rotate(45deg);
+    border: 1px solid #c7a55b;
+    flex: 0 0 auto;
+  }
+  .sec-sub {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-3);
+    margin: 0 0 12px;
+  }
+
+  /* ---------- versus editorial split (compact) ---------- */
+  .versus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .vs {
+    padding: 13px 12px 14px;
+    border-radius: 4px;
+    border-top: 3px solid;
+    background: var(--paper-card);
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo);
+  }
+  .vs:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28, 25, 23, 0.08); }
+  .vs.us {
+    border-top-color: #6bc49c;
+    background: rgba(24, 62, 47, 0.34);
+    border-color: rgba(127, 194, 164, 0.28);
+  }
+  .vs.cn {
+    border-top-color: #f6dca4;
+    background: rgba(139, 21, 24, 0.34);
+    border-color: rgba(232, 207, 160, 0.3);
+  }
+  .vs-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .vs-ico {
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    color: #fffaf0;
+    flex: 0 0 auto;
+  }
+  .vs.us .vs-ico { background: #215440; color: #e8f7ef; }
+  .vs.cn .vs-ico { background: #c9a14e; color: #4a090c; }
+  .vs-ico .ico { width: 14px; height: 14px; }
+  .vs h4 {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    line-height: 1.25;
+  }
+  .vs .big {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 17.5px;
+    line-height: 1.32;
+    margin: 0 0 7px;
+  }
+  .vs.us .big { color: #9ee0be; }
+  .vs.cn .big { color: #f6dca4; }
+  .vs p:last-child {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  /* ---------- debt breakdown (compact festive ledger) ---------- */
+  .debt-list {
+    background: rgba(40, 5, 7, 0.32);
+    border: 1px solid rgba(232, 207, 160, 0.3);
+    border-radius: 5px;
+    padding: 4px 12px;
+  }
+  .debt-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(232, 207, 160, 0.2);
+  }
+  .debt-item:last-of-type { border-bottom: 0; }
+  .debt-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+  .debt-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .debt-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    border: 1px solid rgba(232, 207, 160, 0.3);
+    background: rgba(232, 207, 160, 0.08);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    flex: 0 0 auto;
+  }
+  .debt-ico .ico { width: 14px; height: 14px; }
+  .debt-item:nth-child(2) .debt-ico { color: #f6dca4; }
+  .debt-item:nth-child(3) .debt-ico { color: #e2b87a; }
+  .debt-item:nth-child(4) .debt-ico { color: #c7a976; }
+  .debt-top b {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .debt-top b small {
+    display: inline;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .debt-top .amt {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 15.5px;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .track {
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(232, 207, 160, 0.14);
+    margin-top: 7px;
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #c9a14e, #f6dca4);
+    transition: width 0.95s var(--ease-out-expo);
+  }
+  .debt-item:nth-child(2) .track i { background: #e6c178; }
+  .debt-item:nth-child(3) .track i { background: #d19b59; }
+  .debt-item:nth-child(4) .track i { background: #a87f47; }
+
+  .note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 10px 2px 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .note .ico { width: 14px; height: 14px; color: var(--red); margin-top: 2px; }
+  .note b { color: var(--red); }
+
+  /* ---------- family calculator (festive red-gold envelope card) ---------- */
+  .family-box {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(232, 207, 160, 0.16), transparent 55%),
+      rgba(40, 5, 7, 0.36);
+    border: 1px solid rgba(232, 207, 160, 0.38);
+    border-radius: 5px;
+    padding: 14px 14px 16px;
+  }
+  .family-nums {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .family-nums button {
+    border: 1px solid rgba(232, 207, 160, 0.36);
+    background: rgba(255, 246, 227, 0.06);
+    color: var(--ink-2);
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 0;
+    min-height: 38px;
+  }
+  .family-nums button:hover { border-color: #f6dca4; color: #fff6e3; }
+  .family-nums button[aria-pressed="true"] {
+    background: linear-gradient(180deg, #f3dca5 0%, #c89d47 100%);
+    border-color: #f6dca4;
+    color: #4a090c;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+  .family-total {
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(156, 27, 30, 0.25);
+  }
+  .family-total .line { font-size: 14px; color: var(--ink-2); }
+  .family-total .line b {
+    display: inline-block;
+    color: var(--red);
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 900;
+    margin-left: 2px;
+  }
+  .family-total .line b.bump { animation: numBump 0.3s var(--ease-spring); }
+  @keyframes numBump {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  .family-total .quip {
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 5px;
+  }
+
+  /* ---------- bottom action row with SVG icons ---------- */
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .btn-ghost, .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 4px;
+    padding: 13px 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .btn-ghost {
+    border: 1px solid rgba(232, 207, 160, 0.55);
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: rgba(232, 207, 160, 0.12); }
+  .btn-solid {
+    border: 1px solid #f6dca4;
+    color: #4a090c;
+    background: linear-gradient(180deg, #f3dca5 0%, #c89d47 100%);
+  }
+  .btn-solid:hover { background: linear-gradient(180deg, #f7e3b6 0%, #d4ab55 100%); }
+  .btn-solid:hover .ico-spin { transform: rotate(180deg); transition: transform 0.45s var(--ease-out-expo); }
+  .btn-ghost.tired {
+    opacity: 0.5;
+    border-style: dashed;
+    border-color: var(--rule-strong);
+    color: var(--ink-3);
+    cursor: not-allowed;
+  }
+  .btn-ghost.shake { animation: shakeX 0.36s ease; }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    55% { transform: translateX(4px); }
+    80% { transform: translateX(-2px); }
+  }
+
+  .feedback {
+    min-height: 24px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--red);
+    margin: 14px 4px 0;
+    line-height: 1.65;
+  }
+  .slogan {
+    text-align: center;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+    color: var(--ink-2);
+    margin: 34px 0 0;
+  }
+
+  .disclaimer-out {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: rgba(247, 242, 231, 0.48);
+    padding: 20px 18px 8px;
+  }
+
+  /* ---------- SVG confetti ---------- */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+  }
+  #confetti svg {
+    position: absolute;
+    top: -22px;
+    opacity: 0;
+    animation: svgFall linear forwards;
+  }
+  @keyframes svgFall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    10% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate3d(var(--drift, 0px), 106dvh, 0) rotate(var(--rot, 540deg)); }
+  }
+
+  /* ---------- gift modal ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    background: rgba(20, 17, 14, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overflow-y: auto;
+    padding: 20px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .modal.open { display: block; }
+  .modal-sheet {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 6px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #7c1215 0%, #560b0e 100%);
+    color: var(--ink);
+    border: 1.5px solid #c7a55b;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    animation: riseModal 0.38s var(--ease-out-expo) both;
+  }
+  @keyframes riseModal {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(232, 207, 160, 0.28);
+    background: rgba(36, 5, 7, 0.36);
+  }
+  .sheet-bar .x {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .sheet-bar .x:hover { background: rgba(28, 25, 23, 0.08); color: var(--ink); }
+  .sheet-bar span {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+  .sheet-body { padding: 20px 22px 26px; text-align: center; }
+
+  .gift-cert {
+    position: relative;
+    overflow: hidden;
+    background: #5a0d14;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(242, 207, 139, 0.4);
+    outline-offset: -7px;
+    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.22);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .gift-cert img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 50%;
+    filter: contrast(1.03) saturate(0.9);
+  }
+  .cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px 12px;
+    background: #4b090f;
+    border-bottom: 1px solid rgba(242, 207, 139, 0.35);
+    color: #e8cfa0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .cert-top b {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    color: #fff8eb;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .cert-top b small {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: #d9bb82;
+    margin-top: 3px;
+  }
+  .cert-foot {
+    text-align: center;
+    padding: 12px 10px 14px;
+    background: #3d070c;
+    border-top: 1px solid rgba(242, 207, 139, 0.32);
+    color: #f2dfb7;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
+  }
+
+  .gift-amt {
+    font-family: var(--serif);
+    font-weight: 900;
+    color: var(--red);
+    font-size: clamp(42px, 12vw, 54px);
+    line-height: 1.15;
+    margin: 22px 0 4px;
+  }
+  .gift-amt-cn {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 13.5px;
+    margin: 0 0 18px;
+  }
+  .sheet-body h4 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .sheet-body p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0 0 10px;
+    color: var(--ink-2);
+  }
+  .tear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 22px;
+    border: 1px solid #f6dca4;
+    border-radius: 4px;
+    padding: 14px;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    color: #4a090c;
+    background: linear-gradient(180deg, #f3dca5 0%, #c89d47 100%);
+  }
+  .tear-btn:hover { background: linear-gradient(180deg, #f7e3b6 0%, #d4ab55 100%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    #confetti, #snow { display: none; }
+    .festive-garland .bulb { animation: none; }
+    .unbox-body, .unbox-glow { animation: none; }
+    .hero-gift .gift-body, .hero-gift .sparkle { animation: none; }
+    .view.active .reveal { opacity: 1; transform: none; }
+    .view.active .stamp-svg { opacity: 0.88; }
+    .cta::after { display: none; }
+  }
+
+  /* ---------- counter-site additions ---------- */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 4px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid rgba(232, 207, 160, 0.28);
+    padding: 8px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .cmp-table thead th {
+    background: rgba(40, 5, 7, 0.42);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  .cmp-table td:first-child { color: var(--ink-3); white-space: nowrap; }
+  .cmp-table b { color: var(--red); }
+  .bond-art {
+    display: grid;
+    place-items: center;
+    padding: 26px 0;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(232, 207, 160, 0.18), transparent 60%),
+      #5a0d14;
+    border-top: 1px solid rgba(242, 207, 139, 0.35);
+    border-bottom: 1px solid rgba(242, 207, 139, 0.35);
+  }
+  .bond-art svg { width: 176px; height: 176px; display: block; }
+</style>
+</head>
+<body data-view="home">
+<div id="snow" aria-hidden="true"></div>
+<div class="sheet-page">
+  <div class="sheet-fold">
+  <div class="festive-garland" aria-hidden="true">
+    <svg viewBox="0 0 520 36" preserveAspectRatio="none">
+      <path d="M-10,6 Q65,24 130,8 T260,10 T390,8 T530,6" fill="none" stroke="#e8cfa0" stroke-width="1.3" opacity="0.52"/>
+      <path d="M-10,10 Q65,28 130,12 T260,14 T390,12 T530,10" fill="none" stroke="#c7a55b" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+      <circle class="bulb b1" cx="42" cy="15" r="3.2" fill="#f6dca4"/>
+      <circle class="bulb b2" cx="98" cy="18" r="2.8" fill="#ff9c91"/>
+      <circle class="bulb b3" cx="164" cy="14" r="3.2" fill="#7fc2a4"/>
+      <circle class="bulb b1" cx="222" cy="17" r="3" fill="#f6dca4"/>
+      <circle class="bulb b2" cx="260" cy="15" r="3.6" fill="#fff3d1"/>
+      <circle class="bulb b3" cx="298" cy="17" r="3" fill="#f6dca4"/>
+      <circle class="bulb b1" cx="356" cy="14" r="3.2" fill="#7fc2a4"/>
+      <circle class="bulb b2" cx="422" cy="18" r="2.8" fill="#ff9c91"/>
+      <circle class="bulb b3" cx="478" cy="15" r="3.2" fill="#f6dca4"/>
+      <path d="M260,19 L261.8,24.2 L267,26 L261.8,27.8 L260,33 L258.2,27.8 L253,26 L258.2,24.2 Z" fill="#f6dca4" opacity="0.88"/>
+    </svg>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="seal" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 7h18v4H3z"/><path d="M12 7v14"/><path d="M12 7c-1.8 0-4-.6-4-2.2C8 3.2 9.4 2.5 10.6 3 12 3.6 12 7 12 7zm0 0c1.8 0 4-.6 4-2.2 0-1.6-1.4-2.3-2.6-1.8C12 3.6 12 7 12 7z"/></svg>
+    </div>
+    <div class="ttl">
+      <b>领取你的美国新年礼物</b>
+      <span>AMERICAN NEW YEAR GIFT</span>
+    </div>
+    <button class="gift-btn" id="openGift" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+      <span>赠礼详情</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ 1. 首屏 ============ -->
+    <section class="view active" id="view-home">
+      <div class="folio reveal d1">
+        <span class="folio-left">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 7h18v4H3z"/><path d="M12 7v14"/></svg>
+          <span>新年特别派发</span>
+        </span>
+        <span class="no">NO. 2026-0002</span>
+      </div>
+
+      <div class="hero-head reveal d2">
+        <h1>恭喜！你有一份<br><span class="red">美国礼物</span>待领取</h1>
+        <div class="hero-gift" id="heroGift" title="点我试试" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="64" r="46" fill="rgba(199,165,91,0.12)"/>
+            <circle cx="60" cy="64" r="46" stroke="rgba(140,109,50,0.28)" stroke-width="1" stroke-dasharray="3 4"/>
+            <path class="sparkle s1" d="M22 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#c7a55b"/>
+            <path class="sparkle s2" d="M98 26l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8 1.8-4.2z" fill="#9c1b1e"/>
+            <path class="sparkle s3" d="M103 68l1.4 3.2 3.2 1.4-3.2 1.4-1.4 3.2-1.4-3.2-3.2-1.4 3.2-1.4 1.4-3.2z" fill="#1e4637"/>
+            <g class="gift-body">
+              <ellipse cx="60" cy="101" rx="34" ry="5" fill="rgba(28,25,23,0.16)"/>
+              <rect x="26" y="54" width="68" height="44" rx="4" fill="#9c1b1e" stroke="#6d1114" stroke-width="1.5"/>
+              <path d="M60 54h30a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H60V54z" fill="rgba(0,0,0,0.12)"/>
+              <rect x="53" y="54" width="14" height="44" fill="#c7a55b" stroke="#8c6d32" stroke-width="1"/>
+              <rect x="57" y="54" width="6" height="44" fill="#e6cfa0" opacity="0.5"/>
+              <rect x="26" y="54" width="68" height="6" fill="rgba(0,0,0,0.18)"/>
+              <g class="gift-lid">
+                <path d="M60 40c-9-15-26-14-24-2 2 10 17 7 24 2z" fill="#c7a55b" stroke="#8c6d32" stroke-width="1.4"/>
+                <path d="M60 40c9-15 26-14 24-2-2 10-17 7-24 2z" fill="#d8b976" stroke="#8c6d32" stroke-width="1.4"/>
+                <path d="M51 35c-5-4-10-2-9 2" stroke="#fff3d4" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+                <path d="M69 35c5-4 10-2 9 2" stroke="#fff3d4" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+                <path d="M43 40c-8-1-12 3-10 7 4-1 8 0 12-4" fill="#1e4637" stroke="#132e24" stroke-width="1"/>
+                <path d="M77 40c8-1 12 3 10 7-4-1-8 0-12-4" fill="#1e4637" stroke="#132e24" stroke-width="1"/>
+                <rect x="54" y="34" width="12" height="10" rx="3" fill="#b48f41" stroke="#7a5e28" stroke-width="1.3"/>
+                <rect x="20" y="42" width="80" height="14" rx="3" fill="#b22226" stroke="#6d1114" stroke-width="1.5"/>
+                <rect x="52" y="42" width="16" height="14" fill="#d6b66f" stroke="#8c6d32" stroke-width="1"/>
+                <line x1="25" y1="45.5" x2="48" y2="45.5" stroke="rgba(255,250,240,0.38)" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-festive reveal d2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f6dca4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7fc2a4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L5.5 11h3.2L4 18h16l-4.7-7h3.2L12 2z"/><path d="M12 18v4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff9c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg>
+      </div>
+      <p class="lead reveal d3">
+        马斯克给每个美国孩子送上了 SpaceX 股票——两股，约 $304。<b>但美国孩子出生那天起，还自动领到另一份。</b>
+        人均 $118,587 的联邦国债，不用申请，不用排队，出生即到账。
+      </p>
+
+      <div class="ledger reveal d4">
+        <div class="row">
+          <span class="k">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+            礼物内容
+          </span>
+          <span class="v blurred" aria-label="领取后揭晓">美国联邦政府</span>
+        </div>
+        <div class="row">
+          <span class="k">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            当前价值
+          </span>
+          <span class="v blurred" aria-label="领取后揭晓">-$118,587</span>
+        </div>
+        <div class="row">
+          <span class="k">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            你的礼物
+          </span>
+          <span class="v">1 份（人均）</span>
+        </div>
+        <div class="row">
+          <span class="k">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            派发状态
+          </span>
+          <span class="v status-live">
+            <svg class="pulse-svg" viewBox="0 0 16 16" aria-hidden="true">
+              <circle class="ring" cx="8" cy="8" r="4" fill="none" stroke="#c7a55b" stroke-width="1.2"/>
+              <circle cx="8" cy="8" r="3" fill="#c7a55b"/>
+            </svg>
+            <span>持续派发中</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="stats reveal d5">
+        <div class="stat"><b>$40.55 万亿</b><span>国债总额</span></div>
+        <div class="stat"><b>3.42 亿人</b><span>覆盖范围</span></div>
+        <div class="stat"><b>0 门槛</b><span>出生即达标</span></div>
+      </div>
+
+      <div class="reveal d6">
+        <button class="cta" id="claimBtn" type="button">
+          <span>立即领取我的美国礼物</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="fineprint">
+          点击领取即视为自愿收下这份美国礼物 · 概不退换<br>
+          本派发最终解释权归山姆大叔所有
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 2. 办理中 ============ -->
+    <section class="view" id="view-processing" aria-live="polite">
+      <div class="folio">
+        <span class="folio-left">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>礼盒拆封核验中</span>
+        </span>
+        <span class="no">PROCESSING</span>
+      </div>
+
+      <div class="proc-wrap">
+        <div class="unbox-stage" id="unboxStage" data-step="0" aria-hidden="true">
+          <div class="unbox-glow"></div>
+          <svg class="unbox-svg" viewBox="0 0 144 144" fill="none">
+            <g class="unbox-rays">
+              <path d="M72 60L52 14h40L72 60z" fill="url(#rayGrad)"/>
+              <path d="M72 60L20 34l18-18 34 44z" fill="url(#rayGrad)" opacity="0.6"/>
+              <path d="M72 60l52-26-18-18-34 44z" fill="url(#rayGrad)" opacity="0.6"/>
+            </g>
+            <defs>
+              <linearGradient id="rayGrad" x1="72" y1="60" x2="72" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c7a55b" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#c7a55b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="unbox-body">
+              <ellipse cx="72" cy="122" rx="40" ry="6" fill="rgba(28,25,23,0.16)"/>
+              <rect x="34" y="64" width="76" height="54" rx="4" fill="#9c1b1e" stroke="#6d1114" stroke-width="1.6"/>
+              <path d="M72 64h34a4 4 0 0 1 4 4v46a4 4 0 0 1-4 4H72V64z" fill="rgba(0,0,0,0.12)"/>
+              <rect x="64" y="64" width="16" height="54" fill="#c7a55b" stroke="#8c6d32" stroke-width="1"/>
+              <rect x="69" y="64" width="6" height="54" fill="#f2dfb7" opacity="0.5"/>
+              <rect x="34" y="64" width="76" height="7" fill="rgba(0,0,0,0.18)"/>
+              <g class="unbox-lid">
+                <path d="M72 48c-11-18-30-16-28-2 2 11 19 8 28 2z" fill="#c7a55b" stroke="#8c6d32" stroke-width="1.5"/>
+                <path d="M72 48c11-18 30-16 28-2-2 11-19 8-28 2z" fill="#d8b976" stroke="#8c6d32" stroke-width="1.5"/>
+                <path d="M52 48c-9-1-14 3-11 8 5-1 9 0 14-5" fill="#1e4637" stroke="#132e24" stroke-width="1"/>
+                <path d="M92 48c9-1 14 3 11 8-5-1-9 0-14-5" fill="#1e4637" stroke="#132e24" stroke-width="1"/>
+                <rect x="65" y="42" width="14" height="11" rx="3" fill="#b48f41" stroke="#7a5e28" stroke-width="1.4"/>
+                <rect x="27" y="50" width="90" height="16" rx="3" fill="#b22226" stroke="#6d1114" stroke-width="1.6"/>
+                <rect x="63" y="50" width="18" height="16" fill="#d6b66f" stroke="#8c6d32" stroke-width="1"/>
+                <line x1="33" y1="54" x2="58" y2="54" stroke="rgba(255,250,240,0.4)" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="proc-pct"><span id="progressPct">0</span><small>%</small></div>
+        <h2 id="procTitle">正在为你拆开美国礼物</h2>
+        <p class="proc-sub" id="procSub">请勿关闭页面，惊喜马上揭晓</p>
+
+        <div class="seg-bar" id="segBar" role="progressbar" aria-label="领取进度">
+          <i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="step-grid" id="steps">
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="s-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="s-state" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+            </div>
+            <b>核验身份</b>
+            <span>确认你是美国人</span>
+          </div>
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="s-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>
+              <span class="s-state" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+            </div>
+            <b>匹配收礼账户</b>
+            <span>出生时已自动开户</span>
+          </div>
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="s-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              <span class="s-state" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+            </div>
+            <b>计算你的份额</b>
+            <span>总额 ÷ 3.42 亿人</span>
+          </div>
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="s-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+              <span class="s-state" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+            </div>
+            <b>礼物到账中</b>
+            <span>马上就好，别眨眼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 结果 ============ -->
+    <section class="view" id="view-result">
+      <div class="folio reveal d1">
+        <span class="folio-left">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>礼物已拆开 · 份额确认书</span>
+        </span>
+        <span class="no">U.S. DEBT</span>
+      </div>
+
+      <div class="ticker reveal d1" aria-label="实时派送播报">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="ticker-mask">
+          <div class="ticker-track">
+            [刚刚] 尾号 8848 的小王已签收 <b>-$118,587</b><span class="sep">·</span>[刚刚] 某三口之家喜提 <b>-$355,761</b> 国债大礼包<span class="sep">·</span>[刚刚] 尾号 6666 的小李拒绝失败，已备注「含泪持有」<span class="sep">·</span>[刚刚] 山姆大叔反馈：雪橇很轻，账单很重<span class="sep">·</span>[刚刚] 尾号 8848 的小王已签收 <b>-$118,587</b><span class="sep">·</span>[刚刚] 某三口之家喜提 <b>-$355,761</b> 国债大礼包<span class="sep">·</span>[刚刚] 尾号 6666 的小李拒绝失败，已备注「含泪持有」<span class="sep">·</span>[刚刚] 山姆大叔反馈：雪橇很轻，账单很重<span class="sep">·</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="reveal d2">恭喜你，收到了<br><span class="red">美国的国债</span></h1>
+
+      <blockquote class="result-quote reveal d3">
+        <svg class="quote-mark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9.6 10.2C8.3 10.2 7.3 9.4 7.3 8.1c0-1.6 1.2-3.1 3.4-4L10 2.5C6.5 3.8 4.4 6.5 4.4 10c0 3.1 1.7 5.2 4.3 5.2 2.2 0 3.8-1.5 3.8-3.5 0-1.7-1.2-3-2.9-3.1zm9 0c-1.3 0-2.3-.8-2.3-2.1 0-1.6 1.2-3.1 3.4-4L19 2.5c-3.5 1.3-5.6 4-5.6 7.5 0 3.1 1.7 5.2 4.3 5.2 2.2 0 3.8-1.5 3.8-3.5 0-1.7-1.2-3-2.9-3.1z"/>
+        </svg>
+        <svg class="xu-avatar" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1c3a5e"/>
+          <circle cx="50" cy="50" r="43" fill="none" stroke="#e8cfa0" stroke-width="2"/>
+          <text x="50" y="59" text-anchor="middle" font-size="38" font-weight="900" fill="#f6dca4" font-family="Noto Serif SC, serif">$</text>
+          <text x="50" y="78" text-anchor="middle" font-size="10" fill="#e8cfa0" letter-spacing="2">U.S. DEBT</text>
+        </svg>
+        <div class="quote-body">
+          <p>孩子，股票是你的，国债也是你的。</p>
+          <p>两份礼物一起到账，<span class="no-break">不用你签收。</span></p>
+          <div class="quote-sign">—— 山姆大叔</div>
+        </div>
+      </blockquote>
+
+      <div class="cert reveal d4" id="certCard">
+        <svg class="card-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <div class="cert-head">
+          <h3>美利坚合众国 · 联邦债务份额凭证
+            <small>财政部公共债务 · 持有人：你</small>
+          </h3>
+          <span class="delist">已超限</span>
+        </div>
+        <div class="amount">
+          <span>你的份额 · 应承担金额</span>
+          <b id="heroAmount">-$118,587</b>
+        </div>
+        <p class="status">已领取 1 份 · 已到账 · 不可退回 · 不可转让 · 终身有效</p>
+
+        <svg class="stamp-svg stamp-hit" id="stampTrigger" viewBox="0 0 110 110" role="button" tabindex="0" aria-label="债务已到账印章，连点有彩蛋" title="连点试试看">
+          <circle cx="55" cy="55" r="50" fill="rgba(232,207,160,0.08)" stroke="#f6dca4" stroke-width="2.4"/>
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#f6dca4" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="55" y="48" text-anchor="middle" fill="#f6dca4" font-family="Noto Serif SC, Songti SC, serif" font-weight="900" font-size="19" letter-spacing="3">国债</text>
+          <line x1="25" y1="56" x2="85" y2="56" stroke="#f6dca4" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="55" y="76" text-anchor="middle" fill="#f6dca4" font-family="Noto Serif SC, Songti SC, serif" font-weight="900" font-size="17" letter-spacing="2">已到账</text>
+        </svg>
+
+        <div class="row"><span class="k">派发总额</span><span class="v">$40.55 万亿（2026 年 11 月联邦总债务）</span></div>
+        <div class="row"><span class="k">派发对象</span><span class="v">全国 3.42 亿人，人人有份</span></div>
+        <div class="row"><span class="k">认领方式</span><span class="v">出生即自动认领，无需申请</span></div>
+        <div class="row"><span class="k">偿付预期</span><span class="v">借新还旧，持续增长</span></div>
+      </div>
+
+      <div class="xu-message reveal d5">
+        <svg class="card-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <svg class="card-corner br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14V2h12"/><path d="M6 10V6h4"/></svg>
+        <div class="card-crest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2l2.2 5.4L20 10l-5.8 2.6L12 18l-2.2-5.4L4 10l5.8-2.6L12 2z"/></svg>
+          <span>新年贺卡</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2l2.2 5.4L20 10l-5.8 2.6L12 18l-2.2-5.4L4 10l5.8-2.6L12 2z"/></svg>
+        </div>
+        <h2>山姆大叔的新年赠言</h2>
+        <div class="xu-rule" aria-hidden="true"><i></i></div>
+        <p>孩子，我送你两样东西。<br>股票会涨，国债也会。</p>
+        <p>股票那一半，归你。<br>国债这一半，也归你。</p>
+        <div class="xu-sign">—— 山姆大叔</div>
+      </div>
+
+      <div class="reveal d6">
+        <h2 class="sec-title">同一天，大洋两岸</h2>
+        <div class="versus">
+          <div class="vs us">
+            <div class="vs-head">
+              <span class="vs-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              </span>
+              <h4>美国孩子领到</h4>
+            </div>
+            <p class="big">联邦国债 1 份<br>-$118,587</p>
+            <p>出生就有人均 $118,587 的联邦债务等着你，利息由未来的纳税人付。</p>
+          </div>
+          <div class="vs cn">
+            <div class="vs-head">
+              <span class="vs-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
+              </span>
+              <h4>中国参保人</h4>
+            </div>
+            <p class="big">居民医保 1,133 元<br>每年</p>
+            <p>2025 年居民医保基金支出 10,678.63 亿元 ÷ 9.42 亿参保人，人均报销 1,133 元。</p>
+          </div>
+        </div>
+
+        <table class="cmp-table">
+          <thead>
+            <tr><th>维度</th><th>美国（联邦国债）</th><th>中国（居民医保）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>人均 / 参保人对应金额</td><td>约 <b>118,587 美元</b>（人均联邦债务份额）</td><td>约 <b>1,133 元</b>（居民医保基金人均支出，2025 年）</td></tr>
+            <tr><td>性质</td><td>法定、持续的未来偿付义务</td><td>年度风险分担与报销支出</td></tr>
+            <tr><td>代际含义</td><td>明确指向未来纳税人</td><td>当期筹资、当期使用，不形成跨代债务</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="sec-title">你的 $118,587，具体欠的是什么？</h2>
+        <p class="sec-sub">按 2026 年末联邦债务「公众持有 / 政府内部持有」结构，等比拆到人均：</p>
+        <div class="debt-list" id="debtCard">
+          <div class="debt-item">
+            <div class="debt-top">
+              <div class="debt-label">
+                <span class="debt-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </span>
+                <b>公众持有债务<small>投资者、海外政府、美联储…</small></b>
+              </div>
+              <span class="amt">-$95,991</span>
+            </div>
+            <div class="track"><i data-w="100"></i></div>
+          </div>
+          <div class="debt-item">
+            <div class="debt-top">
+              <div class="debt-label">
+                <span class="debt-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                </span>
+                <b>政府内部信托基金<small>政府欠社保等信托基金</small></b>
+              </div>
+              <span class="amt">-$22,596</span>
+            </div>
+            <div class="track"><i data-w="24"></i></div>
+          </div>
+        </div>
+        <p class="note">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>其中「政府内部信托基金」是联邦政府欠自己（社保等信托基金）的部分——<b>左手倒右手，也照样要还。</b></span>
+        </p>
+
+        <h2 class="sec-title">顺手再送一份：芬太尼</h2>
+        <p class="sec-sub">2024 年美国药物过量死亡（CDC / NCHS 最终数据）：</p>
+        <div class="stats">
+          <div class="stat"><b>79,384 人</b><span>2024 年药物过量死亡</span></div>
+          <div class="stat"><b>≈218 人/天</b><span>平均每天</span></div>
+          <div class="stat"><b>23.1 / 10万</b><span>年龄调整死亡率</span></div>
+        </div>
+        <div class="debt-list">
+          <div class="debt-item">
+            <div class="debt-top">
+              <div class="debt-label">
+                <span class="debt-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M10.5 3.5a2 2 0 1 1 3 1.8L20 12l-8 8-6.5-6.5a2 2 0 0 1-1.8-3A3 3 0 0 1 10.5 3.5z"/></svg>
+                </span>
+                <b>阿片类药物<small>含芬太尼、海洛因等</small></b>
+              </div>
+              <span class="amt">54,045 人</span>
+            </div>
+            <div class="track"><i data-w="100"></i></div>
+          </div>
+          <div class="debt-item">
+            <div class="debt-top">
+              <div class="debt-label">
+                <span class="debt-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+                </span>
+                <b>合成阿片类<small>芬太尼及其类似物等</small></b>
+              </div>
+              <span class="amt">47,735 人</span>
+            </div>
+            <div class="track"><i data-w="88"></i></div>
+          </div>
+        </div>
+        <p class="note">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>换言之，平均每天约 218 个美国人死于药物过量，其中大半与芬太尼有关。对照：中国自 2019 年 5 月 1 日起对芬太尼类物质实行整类列管。</span>
+        </p>
+
+        <h2 class="sec-title">全家一起收礼，更热闹</h2>
+        <p class="sec-sub">选一下你家几口人，看看全家合计收到多少：</p>
+        <div class="family-box">
+          <div class="family-nums" id="familyNums" role="group" aria-label="选择家庭人数"></div>
+          <div class="family-total">
+            <div class="line" id="familyLine"></div>
+            <div class="quip" id="familyQuip"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-ghost" id="rejectBtn" type="button">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+            <span id="rejectText">我拒绝领取</span>
+          </button>
+          <button class="btn-solid" id="againBtn" type="button">
+            <svg class="ico ico-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span>再来一份</span>
+          </button>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+
+        <p class="slogan">人人有礼物 · 人人有国债</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="festive-garland bottom" aria-hidden="true">
+    <svg viewBox="0 0 520 36" preserveAspectRatio="none">
+      <path d="M-10,6 Q65,24 130,8 T260,10 T390,8 T530,6" fill="none" stroke="#e8cfa0" stroke-width="1.3" opacity="0.52"/>
+      <path d="M-10,10 Q65,28 130,12 T260,14 T390,12 T530,10" fill="none" stroke="#c7a55b" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45"/>
+      <circle class="bulb b1" cx="42" cy="15" r="3.2" fill="#f6dca4"/>
+      <circle class="bulb b2" cx="98" cy="18" r="2.8" fill="#ff9c91"/>
+      <circle class="bulb b3" cx="164" cy="14" r="3.2" fill="#7fc2a4"/>
+      <circle class="bulb b1" cx="222" cy="17" r="3" fill="#f6dca4"/>
+      <circle class="bulb b2" cx="260" cy="15" r="3.6" fill="#fff3d1"/>
+      <circle class="bulb b3" cx="298" cy="17" r="3" fill="#f6dca4"/>
+      <circle class="bulb b1" cx="356" cy="14" r="3.2" fill="#7fc2a4"/>
+      <circle class="bulb b2" cx="422" cy="18" r="2.8" fill="#ff9c91"/>
+      <circle class="bulb b3" cx="478" cy="15" r="3.2" fill="#f6dca4"/>
+      <path d="M260,19 L261.8,24.2 L267,26 L261.8,27.8 L260,33 L258.2,27.8 L253,26 L258.2,24.2 Z" fill="#f6dca4" opacity="0.88"/>
+    </svg>
+  </div>
+  </div>
+</div>
+
+<p class="disclaimer-out">
+  本页为网络恶搞与数据可视化，不代表你负有真实债务；<br>
+  金额为美国联邦债务总额按人口粗略平均。<br>
+  数据：美国国会联合经济委员会（JEC，2026-11-04，总债务 $40.55 万亿、人均 $118,587）；国家医保局《2025 年全国医疗保障事业发展统计公报》（居民医保基金支出 10,678.63 亿元 ÷ 参保 94,213.27 万人 ≈ 1,133 元）。<br>
+  注：联邦债务是存量偿付义务，居民医保支出是年度流量，二者口径不同，并置仅为讽刺表达。
+</p>
+
+<!-- ============ 赠礼详情弹窗 ============ -->
+<div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-label="赠礼详情">
+  <div class="modal-sheet">
+    <div class="sheet-bar">
+      <button class="x" id="closeGift" type="button" aria-label="关闭">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
+      <span>赠礼详情</span>
+      <span style="width:38px"></span>
+    </div>
+    <div class="sheet-body">
+      <div class="gift-cert">
+        <div class="cert-top"><span>NO. 0002</span><b>美利坚<small>UNITED STATES</small></b><span>壹份</span></div>
+        <div class="bond-art" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="88" fill="#1c3a5e"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#e8cfa0" stroke-width="2"/>
+            <circle cx="100" cy="100" r="66" fill="none" stroke="#e8cfa0" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="100" y="96" text-anchor="middle" font-size="46" font-weight="900" fill="#f6dca4" font-family="Noto Serif SC, serif">$</text>
+            <text x="100" y="126" text-anchor="middle" font-size="14" fill="#e8cfa0" letter-spacing="3">U.S. DEBT</text>
+            <text x="100" y="148" text-anchor="middle" font-size="10" fill="#e8cfa0" letter-spacing="1.5">INTEREST INCLUDED</text>
+          </svg>
+        </div>
+        <div class="cert-foot">— 债务赠送凭证 —</div>
+      </div>
+
+      <div class="gift-amt">$40.55万亿</div>
+      <p class="gift-amt-cn">美元 肆拾万亿伍仟伍佰亿元整</p>
+      <h4>山姆大叔 向你赠送债务</h4>
+      <p>孩子，我送你两样东西。<br>股票会涨，国债也会。</p>
+      <p>股票那一半，归你。<br>国债这一半，也归你。</p>
+      <button class="tear-btn" id="tearBtn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>含泪收下</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 隐藏成就勋章弹窗 ============ -->
+<div class="modal" id="medalModal" role="dialog" aria-modal="true" aria-label="隐藏成就勋章">
+  <div class="modal-sheet">
+    <div class="sheet-bar">
+      <button class="x" id="closeMedal" type="button" aria-label="关闭">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
+      <span>隐藏成就解锁</span>
+      <span style="width:38px"></span>
+    </div>
+    <div class="sheet-body medal-wrap">
+      <svg class="medal-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M40 72L28 112l16-8 10 12 6-36" fill="#9c1b1e"/>
+        <path d="M80 72l12 40-16-8-10 12-6-36" fill="#7a1215"/>
+        <circle cx="60" cy="48" r="38" fill="#c7a55b" stroke="#8c6d32" stroke-width="2"/>
+        <circle cx="60" cy="48" r="31" fill="#f7f2e7" stroke="#8c6d32" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="60" cy="48" r="24" fill="#9c1b1e"/>
+        <path d="M60 32l4.2 8.8 9.7 1.3-7.1 6.8 1.8 9.6-8.6-4.7-8.6 4.7 1.8-9.6-7.1-6.8 9.7-1.3L60 32z" fill="#f2dfb7"/>
+      </svg>
+      <h4>美债接盘侠 · 荣誉勋章</h4>
+      <p>你居然对着「债务已到账」公章连点了 5 下！<br>这份不服输的精神，山姆大叔看了都想再多送你半份。</p>
+      <button class="tear-btn" id="medalOkBtn" type="button">含泪收下勋章</button>
+    </div>
+  </div>
+</div>
+
+<div id="stampToast" class="stamp-toast" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PER_PERSON = 118587;
+  var views = {
+    home: document.getElementById("view-home"),
+    processing: document.getElementById("view-processing"),
+    result: document.getElementById("view-result")
+  };
+  var timers = [];
+
+  function show(name){
+    document.body.setAttribute("data-view", name);
+    Object.keys(views).forEach(function(k){
+      views[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+  function clearTimers(){
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function fmt(n){ return n.toLocaleString("en-US"); }
+
+  /* ---------- gentle ambient SVG snowflakes ---------- */
+  (function initSnow(){
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var snowBox = document.getElementById("snow");
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 16; i++){
+      var s = document.createElementNS(ns, "svg");
+      var size = 10 + Math.random() * 10;
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("width", size.toFixed(1));
+      s.setAttribute("height", size.toFixed(1));
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.setProperty("--sx", ((Math.random() - 0.5) * 60).toFixed(0) + "px");
+      s.style.animationDuration = (9 + Math.random() * 8).toFixed(1) + "s";
+      s.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
+      s.innerHTML = '<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>';
+      snowBox.appendChild(s);
+    }
+  })();
+
+  /* ---------- SVG geometric confetti ---------- */
+  var confettiBox = document.getElementById("confetti");
+  var COLORS = ["#9c1b1e","#b53a2a","#8c6d32","#c7a55b","#d8c092"];
+  var SHAPES = [
+    function(c){ return '<polygon points="6,1 11,6 6,11 1,6" fill="' + c + '"/>'; },
+    function(c){ return '<rect x="1" y="4" width="10" height="4" rx="1" fill="' + c + '"/>'; },
+    function(c){ return '<circle cx="6" cy="6" r="3.6" fill="none" stroke="' + c + '" stroke-width="1.6"/>'; }
+  ];
+  function confetti(count){
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < count; i++){
+      var s = document.createElementNS(ns, "svg");
+      var size = 8 + Math.random() * 8;
+      var color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      var drift = (Math.random() - 0.5) * 90;
+      var rot = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360);
+      s.setAttribute("viewBox", "0 0 12 12");
+      s.setAttribute("width", size.toFixed(1));
+      s.setAttribute("height", size.toFixed(1));
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.setProperty("--drift", drift.toFixed(0) + "px");
+      s.style.setProperty("--rot", rot.toFixed(0) + "deg");
+      s.style.animationDuration = (2.6 + Math.random() * 2.0) + "s";
+      s.style.animationDelay = (Math.random() * 0.55) + "s";
+      s.innerHTML = SHAPES[Math.floor(Math.random() * SHAPES.length)](color);
+      confettiBox.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 5400); })(s);
+    }
+  }
+
+  /* ---------- animated counter for hero amount ---------- */
+  var heroAmountEl = document.getElementById("heroAmount");
+  function animateHeroAmount(target){
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroAmountEl.textContent = "-$" + fmt(target);
+      return;
+    }
+    var start = performance.now();
+    var dur = 680;
+    function tick(now){
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = Math.round(eased * target);
+      heroAmountEl.textContent = "-$" + fmt(val);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- claim flow ---------- */
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps .step-card"));
+  var segEls = Array.prototype.slice.call(document.querySelectorAll("#segBar i"));
+  var unboxStage = document.getElementById("unboxStage");
+  var procSub = document.getElementById("procSub");
+  var pctEl = document.getElementById("progressPct");
+  var SUBS = [
+    "正在核验你的收礼资格…",
+    "已匹配到你出生时自动开通的账户…",
+    "正在按 3.42 亿人平均分配惊喜…",
+    "盒盖已松动，马上揭晓！"
+  ];
+
+  function startClaim(){
+    clearTimers();
+    show("processing");
+    stepEls.forEach(function(s){ s.classList.remove("done","doing"); });
+    segEls.forEach(function(s){ s.classList.remove("done","doing"); });
+    unboxStage.setAttribute("data-step", "0");
+    pctEl.textContent = "0";
+    procSub.textContent = "请勿关闭页面，惊喜马上揭晓";
+    var stepMs = 600;
+    stepEls.forEach(function(s, i){
+      timers.push(setTimeout(function(){
+        s.classList.add("doing");
+        segEls[i].classList.add("doing");
+        unboxStage.setAttribute("data-step", String(i + 1));
+        procSub.textContent = SUBS[i];
+        pctEl.textContent = String(Math.round((i + 0.5) / stepEls.length * 100));
+      }, i * stepMs + 90));
+      timers.push(setTimeout(function(){
+        s.classList.remove("doing");
+        s.classList.add("done");
+        segEls[i].classList.remove("doing");
+        segEls[i].classList.add("done");
+        pctEl.textContent = String(Math.round((i + 1) / stepEls.length * 100));
+      }, (i + 1) * stepMs));
+    });
+    timers.push(setTimeout(showResult, stepEls.length * stepMs + 380));
+  }
+
+  function showResult(){
+    show("result");
+    confetti(32);
+    animateHeroAmount(PER_PERSON);
+    var bars = document.querySelectorAll("#debtCard .track i");
+    bars.forEach(function(b){ b.style.width = "0%"; });
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        bars.forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+      });
+    });
+  }
+
+  document.getElementById("claimBtn").addEventListener("click", startClaim);
+  var heroGift = document.getElementById("heroGift");
+  if (heroGift) {
+    heroGift.addEventListener("click", startClaim);
+  }
+
+  /* ---------- family calculator ---------- */
+  var QUIPS = {
+    1: "一个人，也跑不掉。",
+    2: "两个人，账单成双。",
+    3: "一家三口，整整齐齐，谁也别想跑。",
+    4: "四口之家，国债四喜临门。",
+    5: "五口之家，五福临门——账单也是。",
+    6: "六口之家，六六大顺，欠得顺顺当当。"
+  };
+  var familyBox = document.getElementById("familyNums");
+  var familyLine = document.getElementById("familyLine");
+  var familyQuip = document.getElementById("familyQuip");
+  var familyBtns = [];
+
+  function setFamily(n, animate){
+    familyBtns.forEach(function(b, i){
+      b.setAttribute("aria-pressed", i + 1 === n ? "true" : "false");
+    });
+    familyLine.innerHTML = '你家 ' + n + ' 口人，合计收到 <b id="famVal">-$' + fmt(n * PER_PERSON) + '</b>';
+    if (animate) {
+      var v = document.getElementById("famVal");
+      v.classList.add("bump");
+    }
+    familyQuip.textContent = QUIPS[n];
+  }
+  for (var n = 1; n <= 6; n++){
+    (function(num){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = num + "人";
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", num + "口人");
+      b.addEventListener("click", function(){ setFamily(num, true); });
+      familyBox.appendChild(b);
+      familyBtns.push(b);
+    })(n);
+  }
+  setFamily(3, false);
+
+  /* ---------- reject / replay ---------- */
+  var feedback = document.getElementById("feedback");
+  var rejectBtn = document.getElementById("rejectBtn");
+  var rejectText = document.getElementById("rejectText");
+  var rejectCount = 0;
+  var REJECTS = [
+    "拒绝无效：出生即自动认领，山姆大叔已替你签收。",
+    "再次拒绝无效：系统检测到你已是美债持有人（被动版）。",
+    "别点了，客服（美联储）已下线，利息照常计提。",
+    "拒绝按钮已因债务上限触顶停止服务，请老实收下。"
+  ];
+  var DODGES = [
+    "translate(0, 0) scale(1)",
+    "translate(14px, -4px) scale(0.88)",
+    "translate(-12px, 3px) scale(0.76)",
+    "translate(0, 0) scale(0.85)"
+  ];
+  rejectBtn.addEventListener("click", function(){
+    if (rejectCount >= 4) return;
+    feedback.textContent = REJECTS[Math.min(rejectCount, REJECTS.length - 1)];
+    rejectBtn.style.transform = DODGES[Math.min(rejectCount, DODGES.length - 1)];
+    if (rejectCount === 3) {
+      rejectText.textContent = "已停摆";
+      rejectBtn.classList.add("tired");
+    } else {
+      rejectBtn.classList.remove("shake");
+      void rejectBtn.offsetWidth;
+      rejectBtn.classList.add("shake");
+    }
+    rejectCount++;
+  });
+
+  /* ---------- stamp 5-click easter egg ---------- */
+  var stampTrigger = document.getElementById("stampTrigger");
+  var certCard = document.getElementById("certCard");
+  var medalModal = document.getElementById("medalModal");
+  var stampToast = document.getElementById("stampToast");
+  var toastTimer = null;
+  var stampClicks = 0;
+  function showToast(msg){
+    stampToast.textContent = msg;
+    stampToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ stampToast.classList.remove("show"); }, 1800);
+  }
+  function openMedal(){ medalModal.classList.add("open"); document.body.style.overflow = "hidden"; confetti(30); }
+  function closeMedal(){ medalModal.classList.remove("open"); document.body.style.overflow = ""; }
+  document.getElementById("closeMedal").addEventListener("click", closeMedal);
+  document.getElementById("medalOkBtn").addEventListener("click", closeMedal);
+  medalModal.addEventListener("click", function(e){ if (e.target === medalModal) closeMedal(); });
+
+  function onStampClick(e){
+    if (e) e.stopPropagation();
+    stampClicks++;
+    if (stampClicks < 5) {
+      var msg = "公章已被戳 " + stampClicks + " 下，再戳 " + (5 - stampClicks) + " 下解锁彩蛋！";
+      feedback.textContent = msg;
+      showToast(msg);
+      var clone = stampTrigger.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.className.baseVal = "extra-stamp";
+      clone.style.right = (14 + Math.random() * 140) + "px";
+      clone.style.top = (60 + Math.random() * 120) + "px";
+      clone.style.transform = "rotate(" + (-28 + Math.random() * 56).toFixed(0) + "deg)";
+      certCard.appendChild(clone);
+    } else if (stampClicks === 5) {
+      feedback.textContent = "恭喜解锁隐藏成就：美债接盘侠！";
+      showToast("恭喜解锁隐藏成就：美债接盘侠！");
+      openMedal();
+    } else {
+      openMedal();
+    }
+  }
+  stampTrigger.addEventListener("click", onStampClick);
+  stampTrigger.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onStampClick(); }
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    clearTimers();
+    rejectCount = 0;
+    rejectBtn.style.transform = "";
+    rejectBtn.classList.remove("tired");
+    rejectText.textContent = "我拒绝领取";
+    stampClicks = 0;
+    Array.prototype.slice.call(certCard.querySelectorAll(".extra-stamp")).forEach(function(el){ el.remove(); });
+    feedback.textContent = "";
+    setFamily(3, false);
+    show("home");
+  });
+
+  /* ---------- gift modal ---------- */
+  var modal = document.getElementById("giftModal");
+  function openModal(){ modal.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeModal(){ modal.classList.remove("open"); document.body.style.overflow = ""; }
+  document.getElementById("openGift").addEventListener("click", openModal);
+  document.getElementById("closeGift").addEventListener("click", closeModal);
+  document.getElementById("tearBtn").addEventListener("click", function(){
+    closeModal();
+    confetti(24);
+  });
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if (modal.classList.contains("open")) closeModal();
+      if (medalModal.classList.contains("open")) closeMedal();
+    }
+  });
+})();
+</script>
+</body>
+</html>
